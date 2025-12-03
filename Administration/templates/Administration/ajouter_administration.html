@@ -1,0 +1,57 @@
+{% extends 'Administration/bases.html' %}
+
+{% block content %}
+        
+    <div class="row">      
+        <div class="col-sm-4" off>
+            <h4 class="text-center alert alert-info">Ajouter un nouvel Administrateur</h4>
+                <form method="post" action="">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <input type="submit" value="Ajouter" class="btn btn-success"/>
+                </form>
+
+        </div>
+        <div class="col-sm-7">
+            <h4 class="text-center alert alert-info">Liste des administrateurs</h4>
+                
+                        {% if admin %}
+                            <table class="table table-striped">
+  
+                            <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nom</th>
+                                        <th>Prénom</th>
+                                        <th>Email</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for e in admin %}
+                                        <tr>
+                                            <td>{{ e.id }}</td>
+                                            <td>{{ e.nom }}</td>
+                                            <td>{{ e.prenom }}</td>
+                                            <td>{{ e.email }}</td>
+                                            <td><a href="{% url 'modifier_administration' e.id %}" class="btn btn-warning">Modifier</a> | 
+                                                <form method="post" action="{% url 'supprimer_administration' e.id %}" style="display:inline;">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet administrateur ?');">Supprimer</button>
+                                                </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {%else%}
+                            <tr>
+                                <td colspan="4" class="text-center alert alert-warning">Aucun enregistrement disponible.</td>
+                            </tr>
+
+                        {% endif %}
+
+
+                    
+        </div>
+    </div>
+{% endblock %}

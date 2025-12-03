@@ -1,0 +1,16 @@
+{% extends 'Administration/bases.html'%}
+{% block content %}
+        
+    <div class="row">      
+        <div class="col-sm-4" off>
+            <h4 class="text-center alert alert-info">Modifier un administrateur</h4>
+                <form method="post" action="">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <input type="submit" value="Modifier" class="btn btn-success"/>
+                    <a href="{% url 'ajouter_administration' %}" class="btn btn-info">Retour</a>
+                </form>
+
+        </div>
+    </div>
+{% endblock %}
